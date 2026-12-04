@@ -1,0 +1,54 @@
+class Solution {
+    public String findOrder(String[] words) {
+        List<List<Integer>> g=new ArrayList<>();
+        int[] ind=new int[26];
+        boolean[] vis=new boolean[26];
+        for(String w:words){
+            for(char ch:w.toCharArray()){
+                vis[ch-'a']=true;
+            }
+        }
+        for(int i=0;i<26;i++){
+            g.add(new ArrayList<>());
+        }
+        for(int i=0;i<words.length-1;i++){
+            String s=words[i];
+            String w=words[i+1];
+            int j=0;
+            int len=Math.min(s.length(),w.length());
+            while(j<len && s.charAt(j)==w.charAt(j)) ++j;
+            
+            if(j<len){
+                int u=s.charAt(j)-'a';
+                int v=w.charAt(j)-'a';
+                g.get(u).add(v);
+                ind[v]++;
+            }else if(s.length()>w.length()){
+                return "";
+            }
+        }
+        Queue<Integer> q=new LinkedList<>();
+        for(int i=0;i<26;i++){
+            if(vis[i] && ind[i]==0){
+                q.add(i);
+            }
+        }
+        String res="";
+        while(!q.isEmpty()){
+            int node=q.poll();
+            res+=(char)(node+'a');
+            for(int v:g.get(node)){
+                ind[v]--;
+                if(ind[v]==0){
+                    q.add(v);
+                }
+            }
+        }
+        for(int i=0;i<26;i++){
+            if(vis[i] && ind[i]!=0){
+                return "";
+            }
+        }
+        return res;
+    }
+}
