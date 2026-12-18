@@ -1,0 +1,31 @@
+class Solution {
+    List<List<String>> res=new ArrayList<>();
+    public List<List<String>> partition(String s) {
+        List<String> cur=new ArrayList<>();
+        dfs(0,s,cur);
+        return res;
+    }
+    public void dfs(int idx,String s,List<String> cur){
+        if(idx==s.length()){
+            res.add(new ArrayList<>(cur));
+            return;
+        }
+        for(int i=idx;i<s.length();i++){
+            if(isPal(s,idx,i)){
+                cur.add(s.substring(idx,i+1));
+                dfs(i+1,s,cur);
+                cur.remove(cur.size()-1);
+            }
+        }
+    }
+    public boolean isPal(String s,int left,int right){
+        while(left<right){
+            if(s.charAt(left)!=s.charAt(right)){
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+}
